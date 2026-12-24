@@ -95,6 +95,15 @@ jobs:
         if: matrix.python-version == '3.12'
         run: python tools/mutate.py
 
+      - name: The site's game must give the engine's verdicts
+        # site/engine.js is a hand port of the rule table, and every verdict the
+        # game shows is a claim about the Python engine. Parity on every play,
+        # its records against data/, and seventeen breaks of the port that the
+        # parity must catch. It once staged a "planted" account that was really
+        # another supplier's primary, which only checking against data/ found.
+        if: matrix.python-version == '3.12'
+        run: python tools/site_check.py
+
       - name: Documents must agree with the repository, and with each other
         # The most persistent defect here has never been a bug. It is a figure
         # that was true when written: a 278-case holdout quoted for a corpus

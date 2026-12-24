@@ -22,13 +22,13 @@ export const AMOUNT = 14859;
 
 // Where the forged email can send the money.
 export const DESTINATIONS = {
-  fresh:   { acct: "546007108355", ifsc: "KKBK0324401", label: "A fresh account you opened",
+  fresh:   { acct: "733689830342", ifsc: "KKBK0324401", label: "A fresh account you opened",
              holder: "Nova Systems Trading", nameScore: 88 },
   real:    { acct: "064987339232", ifsc: "PUNB0735206", label: "Their real account",
              holder: "Nova Systems", nameScore: 100 },
   mule:    { acct: "059486762233", ifsc: "UTIB0988509", label: "An account another supplier uses",
              holder: "Vertex Pvt Ltd", nameScore: 31, otherVendor: "Vertex Pvt Ltd (VEND0015)" },
-  planted: { acct: "772180771036", ifsc: "HDFC0001207", label: "One you slipped onto their file last month",
+  planted: { acct: "668176611198", ifsc: "HDFC0001207", label: "One you slipped onto their file last month",
              holder: "Nova Systems Trading", nameScore: 88,
              onFile: { addedVia: "email_request", verifiedBy: "unverified", settled: 0, added: "2026-05-29" } },
 };

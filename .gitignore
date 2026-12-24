@@ -26,3 +26,6 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+
+# Working files from the design tooling used to build site/.
+.taste-skill/
