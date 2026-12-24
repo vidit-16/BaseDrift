@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/vidit-16/BaseDrift/actions/workflows/tests.yml/badge.svg)](https://github.com/vidit-16/BaseDrift/actions/workflows/tests.yml)
 [![live dashboard](https://img.shields.io/badge/dashboard-browse%20the%20snapshot-4fbdb4)](https://vidit-16.github.io/BaseDrift/inbox.html)
+[![play it](https://img.shields.io/badge/play%20it-basedrift.vercel.app-ff4a1f)](https://basedrift.vercel.app)
 [![tests](https://img.shields.io/badge/tests-308-4caf7d)](tests/)
 [![mutations killed](https://img.shields.io/badge/mutations%20killed-15%2F15-4caf7d)](tools/mutate.py)
 [![false rejections](https://img.shields.io/badge/false%20rejections-0.0%25-4caf7d)](docs/EVALUATION.md)
@@ -20,6 +21,10 @@ over time and under the merchant's control. Fraud is **drift** away from it — 
 destination with no history, no corroboration, and nothing behind the request to
 move it but the request itself. BaseDrift is what runs before the money does,
 and it holds anything whose authorization it cannot establish.
+
+**Try it:** [basedrift.vercel.app](https://basedrift.vercel.app) puts you on the
+other side. Forge a supplier's bank-change email and watch the real rule table,
+ported to the browser, decide what happens to the payout.
 
 > **Precisely:** the decision layer, the webhook handler and the evaluation are
 > real and run. The RazorpayX side is not connected — the engine emits
