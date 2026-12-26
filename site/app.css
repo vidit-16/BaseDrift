@@ -82,8 +82,6 @@ button { font: inherit; color: inherit; }
 .score dd { margin: 0; font: 600 clamp(30px, 3vw, 44px)/1 var(--display); font-variant-numeric: tabular-nums; }
 .score .of { color: var(--muted); }
 #s-stolen { color: var(--ok); }
-.score dd.bump { animation: bump .5s var(--spring); }
-@keyframes bump { 40% { transform: scale(1.25); } }
 
 /* ── the app window ──────────────────────────────────── */
 .play { padding: 0 var(--m); }
@@ -95,8 +93,6 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 8px; padding: 14px 18px;
   background: var(--panel-2); border-bottom: 1px solid var(--line);
 }
-.dot { width: 12px; height: 12px; border-radius: 50%; background: #3a3f46; }
-.dot:first-child { background: var(--accent); }
 .app-title { margin-left: 12px; font-size: 14px; color: var(--muted); }
 .app-body {
   display: grid; align-items: start;
@@ -168,7 +164,6 @@ button { font: inherit; color: inherit; }
 .rules-got li { text-align: center; padding: 6px 0; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--panel-2); color: #4d535b; transition: background-color .3s, color .3s, transform .4s var(--spring); }
 .rules-got li.got { background: var(--accent); color: #0c0d0f; }
 .rules-got li.got.safe { background: var(--ok); }
-.rules-got li.pop { transform: scale(1.2); }
 .bd-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .bd-mark { font: 600 18px/1 var(--display); }
 .bd-state { font-size: 13px; color: var(--muted); }
@@ -183,16 +178,10 @@ button { font: inherit; color: inherit; }
 .track-fill.frozen { background: var(--accent); }
 .track-pin { position: absolute; left: 58%; top: 12px; font-size: 12px; color: var(--muted); transform: translateX(-50%); }
 .track-pin::before { content: ""; position: absolute; left: 50%; top: -14px; width: 2px; height: 10px; background: var(--muted); }
-.stamp {
-  position: absolute; right: 14px; top: 14px; margin: 0; padding: 4px 12px; border: 3px solid currentColor; border-radius: 6px;
-  font: 700 26px/1 var(--display); letter-spacing: 0.02em; color: var(--accent);
-  opacity: 0; transform: rotate(-8deg) scale(2.4); pointer-events: none;
-}
-.stamp.slam { animation: slam .45s cubic-bezier(.2, 1.6, .5, 1) forwards; }
-.stamp.paid { color: var(--ok); }
-@keyframes slam { to { opacity: 1; transform: rotate(-8deg) scale(1); } }
-.payout.shake { animation: shake .4s ease; }
-@keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.payout-status { margin-top: 30px; font-size: 15px; color: var(--muted); min-height: 1.5em; }
+.payout-status b { font-weight: 600; color: var(--ink); }
+.payout-status.held b { color: var(--accent); }
+.payout-status.paid b { color: var(--ok); }
 
 .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .checks li {
@@ -214,7 +203,7 @@ button { font: inherit; color: inherit; }
 .checks .tier { font-size: 12px; color: var(--muted); padding: 10px 0 2px; background: none; opacity: 1; transform: none; display: block; }
 
 .verdict { display: grid; gap: 10px; animation: land .5s var(--ease); }
-.v-rule { font-size: 12.5px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+.v-rule { font-size: 14px; color: var(--muted); }
 .v-title { font: 600 26px/1.1 var(--display); letter-spacing: -0.01em; }
 .v-title.held { color: var(--accent); } .v-title.paid { color: var(--ok); }
 .v-body, .v-release { font-size: 15px; color: var(--soft); }
@@ -312,8 +301,7 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .hl > span, .js .hero-foot, .js [data-in] { transform: none !important; opacity: 1 !important; transition: none !important; }
-  .stamp.slam { animation: none; opacity: 1; transform: rotate(-8deg); }
-    .payout.shake,   }
+}
 
 /* ── narrower screens ────────────────────────────────── */
 @media (max-width: 1180px) {

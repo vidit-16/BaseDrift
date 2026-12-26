@@ -1,7 +1,7 @@
 // BaseDrift — play the attacker. The verdicts come from engine.js, a port of
 // src/decision_engine.py checked against it on all 576 plays.
 import { decide, DESTINATIONS, VENDOR, RULE, SIGNAL, RESULT, normaliseDomain,
-         isLookalike, editDistance, PASS } from "./engine.js?v=7";
+         isLookalike, editDistance, PASS } from "./engine.js?v=18";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -181,7 +181,7 @@ async function send() {
   $("#verdict").hidden = true;
   const st = $("#bd-state"); st.textContent = "Reading the email…"; st.classList.add("live");
   const fill = $("#track-fill"); fill.className = "track-fill"; fill.style.width = "0";
-  const stamp = $("#stamp"); stamp.className = "stamp"; stamp.textContent = "";
+  const status = $("#payout-status"); status.className = "payout-status"; status.textContent = "Frozen at payout.pending while the checks run.";
   await wait(60); fill.style.width = "58%";
   await wait(700);
 
@@ -230,15 +230,14 @@ async function send() {
   const paid = v.released;
   fill.style.width = paid ? "100%" : "58%";
   fill.classList.add(paid ? "done" : "frozen");
-  stamp.textContent = paid ? "PAID" : "HELD";
-  stamp.classList.toggle("paid", paid);
-  stamp.classList.add("slam");
-  if (!paid) { $("#payout").classList.remove("shake"); void $("#payout").offsetWidth; $("#payout").classList.add("shake"); }
+  status.classList.add(paid ? "paid" : "held");
+  status.innerHTML = paid ? "<b>Released</b> to Nova Systems' own account."
+                          : "<b>Held</b> at payout.pending. Not a rupee has moved.";
   st.textContent = paid ? "Released" : v.recommendReject ? "Held · rejection recommended" : "Held for a person";
   st.classList.remove("live");
 
   const [title, body] = VOICE[v.rule];
-  $("#v-rule").textContent = `${v.rule} · ${RULE[v.rule]}`;
+  $("#v-rule").textContent = `Rule ${v.rule.split("_")[0]} · ${RULE[v.rule]}`;
   const vt = $("#v-title"); vt.textContent = title; vt.className = `v-title ${paid ? "paid" : "held"}`;
   $("#v-body").textContent = body;
   $("#v-release").innerHTML = paid
@@ -255,7 +254,6 @@ async function send() {
 
   const chip = $(`#rule-chips [data-r="${v.rule}"]`);
   chip.classList.add("got"); if (paid) chip.classList.add("safe");
-  if (first) { chip.classList.add("pop"); setTimeout(() => chip.classList.remove("pop"), 400); }
   bump("#s-tries", String(tries));
   bump("#s-rules", String(tripped.size));
 
@@ -265,7 +263,6 @@ async function send() {
 }
 function bump(sel, val) {
   const el = $(sel); el.textContent = val;
-  const dd = el.closest("dd"); dd.classList.remove("bump"); void dd.offsetWidth; dd.classList.add("bump");
 }
 
 $("#send").addEventListener("click", send);
@@ -274,7 +271,7 @@ function resetPanel() {
   judged = false;
   $("#verdict").hidden = true; renderPending();
   $("#model-k").textContent = "What the model will pull out of it. Its whole job, and nothing it can approve:";
-  $("#stamp").className = "stamp"; $("#track-fill").className = "track-fill"; $("#track-fill").style.width = "0";
+  $("#payout-status").className = "payout-status"; $("#payout-status").textContent = "Not sent yet."; $("#track-fill").className = "track-fill"; $("#track-fill").style.width = "0";
   $("#bd-state").textContent = "Waiting for a payout";
   $("#send").firstChild.textContent = "Send it";
 }

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="app.css?v=18">
 </head>
 <body>
 
@@ -55,7 +55,6 @@
 
   <div class="app" data-ui>
     <div class="app-chrome" aria-hidden="true">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
       <span class="app-title" id="app-title">New message · drafting as accounts@nova-systems.com</span>
     </div>
 
@@ -131,7 +130,7 @@
           <p class="payout-amt">₹14,859</p>
           <p class="payout-to">to <span id="payout-acct">7336 8983 0342</span></p>
           <div class="track"><div class="track-fill" id="track-fill"></div><span class="track-pin">payout.pending</span></div>
-          <p class="stamp" id="stamp" aria-hidden="true"></p>
+          <p class="payout-status" id="payout-status">Not sent yet.</p>
         </div>
         <div class="verdict" id="verdict" hidden aria-live="polite">
           <p class="v-rule" id="v-rule"></p>
@@ -253,6 +252,6 @@
   </div>
 </footer>
 
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=18"></script>
 </body>
 </html>
