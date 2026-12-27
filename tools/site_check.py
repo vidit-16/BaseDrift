@@ -209,6 +209,11 @@ def main():
     released = [p for p, r in game if r[1] == "ALLOW"]
     check(released and all(p["dest"] == "real" for p in released),
           f"of the game's {len(game)} plays, {len(released)} release money, and every one pays Nova's own account")
+    # The page states how many of the chip plays release money. It once said
+    # "two" (the change requests) while 50 did, most of them follow-ups.
+    chip_paid = [p for p in released if p["domain"] in DOMAINS[:4]]
+    check(f"{len(chip_paid)} of them release money" in open(os.path.join(SITE, "index.html"), encoding="utf-8").read(),
+          f"the page's release count matches the chips ({len(chip_paid)})")
     probe_paid = [p for p, r in zip(ALL, py) if r[1] == "ALLOW" and p["dest"].startswith("probe")]
     # A follow-up to Nova's established account releases under R2a whatever
     # the name scores: R2 checks only the destination. Anything that asked
